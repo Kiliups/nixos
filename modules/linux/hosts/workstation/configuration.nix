@@ -1,5 +1,6 @@
 {
   config,
+  host,
   pkgs,
   ...
 }:
@@ -29,17 +30,23 @@
     steam = {
       enable = true;
       gamescopeSession.enable = true;
+      package = pkgs.steam.override {
+        extraEnv = {
+          MANGOHUD = true;
+          DXVK_CONFIG = "dxvk.trackPipelineLifetime = True; dxvk.numCompilerThreads = 4";
+          LD_PRELOAD = "${pkgs.gamemode.lib}/lib/libgamemodeauto.so.0";
+        };
+      };
+      extraPackages = [ pkgs.mangohud ];
+      extraCompatPackages = [ pkgs.proton-ge-bin ];
     };
     gamemode.enable = true;
   };
 
-  environment = {
-    systemPackages = with pkgs; [
-      lutris
-      mangohud
-      protonup-ng
-    ];
+  users.users.${host.username}.extraGroups = [ "gamemode" ];
 
-    sessionVariables.STEAM_EXTRA_COMPAT_TOOLS_PATHS = "\${HOME}/.steam/root/compatibilitytools.d";
-  };
+  environment.systemPackages = with pkgs; [
+    lutris
+    mangohud
+  ];
 }

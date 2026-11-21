@@ -142,7 +142,7 @@ in
   };
 
   python = {
-    description = "Python editor support without installing a Python interpreter: adds Python, Pylance, Black Formatter, Ruff, Data Wrangler, and Jupyter extensions with formatting, import, type-checking, and inlay-hint settings to VS Code, plus the LazyVim Python extra";
+    description = "Python editor support without installing a Python interpreter: adds Python, Pylance, Black Formatter, Ruff, Data Wrangler, and Jupyter extensions with formatting, import, type-checking, and inlay-hint settings to VS Code, Ruff fixes and import organization on save to Zed, plus the LazyVim Python extra";
     vscode = {
       extensions = [
         vs.ms-python.python
@@ -169,6 +169,10 @@ in
         "python.analysis.inlayHints.variableTypes" = true;
       };
     };
+    zed.settings.languages.Python.code_actions_on_format = {
+      "source.organizeImports.ruff" = true;
+      "source.fixAll.ruff" = true;
+    };
     lazyvim.extras = [ "lang.python" ];
   };
 
@@ -194,7 +198,7 @@ in
   };
 
   svelte = {
-    description = "the typescript language; adds the Svelte for VS Code extension with format-on-save, the Svelte extension to Zed, and the LazyVim Svelte extra";
+    description = "the typescript language; adds the Svelte for VS Code extension with format-on-save, the Svelte extension with import organization on save to Zed, and the LazyVim Svelte extra";
     requires = [ "typescript" ];
     vscode = {
       extensions = [ vs.svelte.svelte-vscode ];
@@ -203,16 +207,29 @@ in
         "editor.formatOnSave" = true;
       };
     };
-    zed.extensions = [ "svelte" ];
+    zed = {
+      extensions = [ "svelte" ];
+      settings.languages.Svelte.code_actions_on_format."source.organizeImports" = true;
+    };
     lazyvim.extras = [ "lang.svelte" ];
   };
 
   typescript = {
-    description = "Node.js, TypeScript Language Server, and the LazyVim TypeScript extra";
+    description = "Node.js, TypeScript Language Server, import organization on save in Zed, and the LazyVim TypeScript extra";
     packages = with pkgs; [
       nodejs
       typescript-language-server
     ];
+    zed.settings.languages =
+      pkgs.lib.genAttrs
+        [
+          "JavaScript"
+          "TSX"
+          "TypeScript"
+        ]
+        (_: {
+          code_actions_on_format."source.organizeImports" = true;
+        });
     lazyvim.extras = [ "lang.typescript" ];
   };
 
