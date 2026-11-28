@@ -2,6 +2,7 @@
   config,
   host,
   pkgs,
+  pkgs-master,
   ...
 }:
 {
@@ -25,6 +26,11 @@
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
 
+  services.ollama = {
+    enable = true;
+    package = pkgs-master.ollama-cuda;
+  };
+
   # steam and gaming
   programs = {
     steam = {
@@ -46,6 +52,7 @@
   users.users.${host.username}.extraGroups = [ "gamemode" ];
 
   environment.systemPackages = with pkgs; [
+    (llama-cpp.override { cudaSupport = true; })
     lutris
     mangohud
   ];

@@ -1,9 +1,16 @@
+{ pkgs, pkgs-master, ... }:
 {
   imports = [
     ../common.nix
   ];
 
+  environment.systemPackages = [ pkgs.llama-cpp-vulkan ];
+
   services = {
+    ollama = {
+      enable = true;
+      package = pkgs-master.ollama-vulkan;
+    };
     logind.settings.Login.HandleLidSwitchDocked = "ignore";
     fprintd.enable = true;
     fwupd.enable = true;

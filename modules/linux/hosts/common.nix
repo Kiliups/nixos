@@ -55,7 +55,7 @@
 
   systemd.slices = {
     "-".sliceConfig.ManagedOOMSwap = "kill";
-    user.sliceConfig.ManagedOOMMemoryPressureLimit = "50%";
+    user.sliceConfig.ManagedOOMMemoryPressureLimit = "60%";
   };
 
   hardware.graphics = {

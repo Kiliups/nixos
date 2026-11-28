@@ -1,6 +1,7 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-master.url = "github:NixOS/nixpkgs/master";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -138,7 +139,13 @@
         hostName: host:
         nixpkgs.lib.nixosSystem {
           inherit (host) system;
-          specialArgs = { inherit host; };
+          specialArgs = {
+            inherit host;
+            pkgs-master = import inputs.nixpkgs-master {
+              inherit (host) system;
+              config.allowUnfree = true;
+            };
+          };
           modules = [
             stylix.nixosModules.stylix
             developmentCache.nixos
