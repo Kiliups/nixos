@@ -39,7 +39,10 @@
     permittedInsecurePackages = [ "firefox-esr-140-bin-unwrapped-140.17.0esr" ];
   };
 
-  zramSwap.enable = true;
+  zramSwap = {
+    enable = true;
+    memoryPercent = 100;
+  };
 
   boot.kernel.sysctl = {
     "vm.swappiness" = 180;

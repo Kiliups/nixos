@@ -5,7 +5,7 @@
     useNautilus = false;
   };
 
-  programs.dms-shell = {
+  programs.dux-shell = {
     enable = true;
     systemd.enable = true;
   };
