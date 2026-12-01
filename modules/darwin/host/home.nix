@@ -36,6 +36,7 @@
     git.enable = true;
     shell.enable = true;
     herdr.enable = true;
+    tmux.enable = true;
     starship.enable = true;
 
     lazyvim.enable = true;

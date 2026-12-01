@@ -48,6 +48,7 @@ Default:
   - Remove code made obsolete by your changes.
   - If a task requires an unavailable package, use `nix shell` to run it.
   - if there are no tests in the repo do not implement tests.
+  - before commiting and pushing use MUST make sure that lint and format checks pass.
 ''
 ```
 
