@@ -63,10 +63,14 @@ in
     };
     zed = {
       extensions = [ "golangci-lint" ];
-      settings.languages.Go.formatter = [
-        "language_server"
-        { code_action = "source.organizeImports"; }
-      ];
+      packages = [ pkgs.gopls ];
+      settings = {
+        lsp.gopls.binary.path = "gopls";
+        languages.Go.formatter = [
+          "language_server"
+          { code_action = "source.organizeImports"; }
+        ];
+      };
     };
     lazyvim.extras = [ "lang.go" ];
   };
@@ -137,7 +141,14 @@ in
       vs.bmewburn.vscode-intelephense-client
       vs.xdebug.php-debug
     ];
-    zed.extensions = [ "php" ];
+    zed = {
+      extensions = [ "php" ];
+      settings.languages.PHP.language_servers = [
+        "intelephense"
+        "!phpactor"
+        "..."
+      ];
+    };
     lazyvim.extras = [ "lang.php" ];
   };
 

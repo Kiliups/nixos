@@ -54,6 +54,7 @@
       java.enable = true;
       nix.enable = true;
       php.enable = true;
+      go.enable = true;
       typescript = {
         enable = true;
         packages = with pkgs; [
