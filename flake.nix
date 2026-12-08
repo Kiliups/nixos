@@ -102,12 +102,22 @@
           ];
         };
 
+      mkPkgsMaster =
+        system:
+        import inputs.nixpkgs-master {
+          inherit system;
+          config.allowUnfree = true;
+        };
+
       mkHome = host: imports: {
         home-manager = {
           useGlobalPkgs = true;
           useUserPackages = true;
           backupFileExtension = "backup";
-          extraSpecialArgs = { inherit host; };
+          extraSpecialArgs = {
+            inherit host;
+            pkgs-master = mkPkgsMaster host.system;
+          };
           users.${host.username}.imports = [ developmentModule ] ++ imports ++ (host.homeModules or [ ]);
         };
       };
@@ -141,10 +151,7 @@
           inherit (host) system;
           specialArgs = {
             inherit host;
-            pkgs-master = import inputs.nixpkgs-master {
-              inherit (host) system;
-              config.allowUnfree = true;
-            };
+            pkgs-master = mkPkgsMaster host.system;
           };
           modules = [
             stylix.nixosModules.stylix

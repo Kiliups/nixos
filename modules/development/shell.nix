@@ -58,6 +58,7 @@
       ripgrep
       eza
       fd
+      dust
     ];
 
     xdg.configFile = {

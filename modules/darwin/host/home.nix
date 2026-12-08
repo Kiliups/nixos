@@ -1,5 +1,6 @@
 {
   pkgs,
+  pkgs-master,
   host,
   ...
 }:
@@ -18,7 +19,7 @@
   };
 
   programs.home-manager.enable = true;
-  home.packages = [ pkgs.llama-cpp ];
+  home.packages = [ pkgs-master.llama-cpp ];
 
   stylix = {
     enable = true;

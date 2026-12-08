@@ -59,7 +59,7 @@
   users.users.${host.username}.extraGroups = [ "gamemode" ];
 
   environment.systemPackages = with pkgs; [
-    (llama-cpp.override { cudaSupport = true; })
+    (pkgs-master.llama-cpp.override { cudaSupport = true; })
     lutris
     mangohud
   ];
