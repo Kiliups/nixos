@@ -59,6 +59,7 @@
       eza
       fd
       dust
+      huggingface-cli
     ];
 
     xdg.configFile = {
