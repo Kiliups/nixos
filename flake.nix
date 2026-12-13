@@ -24,20 +24,8 @@
       url = "github:DietrichGebert/ponytail";
       flake = false;
     };
-    matt-pocock-skills = {
-      url = "github:mattpocock/skills";
-      flake = false;
-    };
-    cursor-plugins = {
-      url = "github:cursor/plugins";
-      flake = false;
-    };
     anthropic-skills = {
       url = "github:anthropics/skills";
-      flake = false;
-    };
-    rea = {
-      url = "github:morluto/rea";
       flake = false;
     };
     llm-agents.url = "github:numtide/llm-agents.nix";
@@ -56,8 +44,6 @@
       stylix,
       zen-browser,
       nixos-private,
-      cursor-plugins,
-      anthropic-skills,
       ...
     }:
     let
@@ -77,10 +63,7 @@
         _module.args.agentSources = {
           inherit (inputs)
             ponytail
-            matt-pocock-skills
-            cursor-plugins
             anthropic-skills
-            rea
             llm-agents
             ;
         };

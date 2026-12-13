@@ -113,22 +113,6 @@
         "type": "github"
       }
     },
-    "cursor-plugins": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797123639,
-        "narHash": "sha256-7+S53vF3649H9FxXzILKa/FCwLR563BkBw2RPHCKCLc=",
-        "owner": "cursor",
-        "repo": "plugins",
-        "rev": "67f6abcbeaa4b549c30f7fd7074424b3f747dcab",
-        "type": "github"
-      },
-      "original": {
-        "owner": "cursor",
-        "repo": "plugins",
-        "type": "github"
-      }
-    },
     "firefox-gnome-theme": {
       "flake": false,
       "locked": {
@@ -260,22 +244,6 @@
       "original": {
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "type": "github"
-      }
-    },
-    "matt-pocock-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797152205,
-        "narHash": "sha256-XdcE8AtB1Dfo+TeKo3cHxEHLbrZ8tkifE7/4ZStBIWo=",
-        "owner": "mattpocock",
-        "repo": "skills",
-        "rev": "7dd7987c1ed67ba8703b93955830fc755546ec21",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mattpocock",
-        "repo": "skills",
         "type": "github"
       }
     },
@@ -430,36 +398,17 @@
         "type": "github"
       }
     },
-    "rea": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797147774,
-        "narHash": "sha256-boyjlc1HyCVxjX19wpely585GzGf3kWxFlT+c1cjvAE=",
-        "owner": "morluto",
-        "repo": "rea",
-        "rev": "22f3292724fdc3f0011ceadfdda230f961cbdb59",
-        "type": "github"
-      },
-      "original": {
-        "owner": "morluto",
-        "repo": "rea",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "anthropic-skills": "anthropic-skills",
-        "cursor-plugins": "cursor-plugins",
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
-        "matt-pocock-skills": "matt-pocock-skills",
         "nix-darwin": "nix-darwin",
         "nixos-hardware": "nixos-hardware",
         "nixos-private": "nixos-private",
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-master": "nixpkgs-master",
         "ponytail": "ponytail",
-        "rea": "rea",
         "stylix": "stylix",
         "zen-browser": "zen-browser"
       }
