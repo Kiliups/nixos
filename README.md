@@ -29,57 +29,25 @@ It features:
 - Zsh, tmux, Starship, Neovim, VS Code, Git, and AI coding agent tooling.
 - Language modules for Angular, Astro, Go, Java, PHP, Python, Rust, Svelte,
   TypeScript, Typst, and Vue.
-- A public/private split: reusable config is tracked here, while real host data
-  lives in an ignored `private/` flake.
 
 ## Getting Started
 
-Clone the repository to the path used by automatic upgrades:
+This repository is the `public/` subtree of a private monorepo. It contains the
+only flake and lockfile. A standalone checkout exposes the NixOS installer ISO,
+Home Manager modules, cache modules, packages, and templates.
+
+With the `nix-command` and `flakes` experimental features enabled, inspect the
+outputs and build the installer on x86_64 Linux.
 
 ```bash
-git clone <repo-url> ~/.config/nixos
-cd ~/.config/nixos
+git clone https://github.com/kiliups/nixos.git
+cd nixos
+nix flake show
+nix build .#nixosConfigurations.iso.config.system.build.isoImage
 ```
 
-Create local private host data from the safe example:
-
-```bash
-cp -r private.example private
-```
-
-On NixOS, replace the example hardware config:
-
-```bash
-nixos-generate-config --show-hardware-config > private/laptop/hardware-configuration.nix
-```
-
-Enable flakes persistently on a fresh NixOS install if needed:
-
-```nix
-nix.settings.experimental-features = [ "nix-command" "flakes" ];
-```
-
-Or pass the experimental features inline for one-off first-run commands.
-
-Apply a NixOS host for the first time:
-
-```bash
-sudo nixos-rebuild --option experimental-features "nix-command flakes" switch --flake .#<host> --override-input nixos-private path:$PWD/private
-```
-
-On macOS, install [Determinate Nix](https://docs.determinate.systems/determinate-nix/)
-first. This repo leaves Nix itself to Determinate Systems; the Darwin config sets
-`nix.enable = false` so nix-darwin does not rewrite `/etc/nix/nix.conf`.
-
-```bash
-curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
-```
-
-Apply the macOS host for the first time:
-
-```bash
-nix run nix-darwin -- switch --flake .#<host> --override-input nixos-private path:$PWD/private
-```
+The standalone ISO uses the `live` account. Machine configurations are available
+only when the flake can read host definitions from the same Git tree.
 
 ## Using the Development Module Elsewhere
 
@@ -99,7 +67,7 @@ It boils down to importing one module:
 
 ```nix
 {
-  inputs.nixos.url = "github:<owner>/nixos";
+  inputs.nixos.url = "github:kiliups/nixos";
 
   outputs = { home-manager, nixos, ... }: {
     homeConfigurations.me = home-manager.lib.homeManagerConfiguration {
@@ -144,59 +112,38 @@ development.languages.elixir = {
 Each enabled language contributes its packages, extensions, settings, and
 LazyVim extras only to the editors that are themselves enabled.
 
-## Private Host Data
+## Host Configurations
 
-The top-level flake defaults to `private.example/` so the public repository can
-evaluate without personal data. Real machines override the `nixos-private` input
-with the ignored `private/` flake.
+The private checkout keeps host definitions alongside this subtree.
 
-Host attribute names in `private/flake.nix` are also the flake output names and
-machine hostnames.
-
-## Updating
-
-Update inputs:
-
-```bash
-nix flake update
+```text
+monorepo/
+├── hosts/
+│   ├── default.nix
+│   └── …
+└── public/
+    ├── flake.nix
+    ├── flake.lock
+    └── modules/
 ```
 
-Or use the shell helper from `terminal.nix`:
+The flake imports `../hosts/default.nix` when present. Its `nixosHosts` and
+`darwinHosts` attribute names become system output names. An optional `isoHost`
+sets the installer account and platform. Add new host files to Git so Nix can
+see them. Keep credentials out of these files and the Nix store.
+
+Run the following commands from the monorepo root. Choose the rebuild command
+for your platform and use the host name defined in `hosts/default.nix`.
 
 ```bash
-nfu
+nix flake update --flake ./public
+sudo nixos-rebuild switch --flake "./public#$(hostname)"
+sudo darwin-rebuild switch --flake "./public#$(hostname -s)"
 ```
 
-Rebuild the current Linux host:
-
-```bash
-sudo nixos-rebuild switch --flake .#$(hostname) --override-input nixos-private path:$PWD/private
-```
-
-Or use the Linux shell helper from `modules/linux/home/terminal.nix`:
-
-```bash
-nrs
-```
-
-Rebuild the current macOS host:
-
-```bash
-sudo darwin-rebuild switch --flake .#$(hostname -s) --override-input nixos-private path:$PWD/private
-```
-
-Or use the macOS shell helper from `modules/darwin/terminal.nix`:
-
-```bash
-drs
-```
-
-Update inputs and rebuild in one command (may compile uncached packages locally):
-
-```bash
-nrsu # Linux
-drsu # macOS
-```
+For a standalone checkout, run `nix flake update` from the directory containing
+`flake.nix`. The development module and templates work independently of the
+host definitions.
 
 ## Theming
 
@@ -210,7 +157,6 @@ System theming is handled by Stylix with
 | Path                                        | Description                                                |
 | ------------------------------------------- | ---------------------------------------------------------- |
 | `flake.nix`                                 | Inputs, host builders, exported modules, and templates     |
-| `private.example/`                          | Safe template for ignored local host data                  |
 | `modules/development/`                      | Shell, editors, tmux, Starship, Git, agents, and languages |
 | `modules/development/languages/builtin.nix` | Built-in language definitions, as plain data               |
 | `modules/linux/hosts/`                      | Linux host config (shared, laptop, workstation)            |

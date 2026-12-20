@@ -305,17 +305,6 @@
         "type": "github"
       }
     },
-    "nixos-private": {
-      "locked": {
-        "path": "./private.example",
-        "type": "path"
-      },
-      "original": {
-        "path": "./private.example",
-        "type": "path"
-      },
-      "parent": []
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796459985,
@@ -426,7 +415,6 @@
         "llm-agents": "llm-agents",
         "nix-darwin": "nix-darwin",
         "nixos-hardware": "nixos-hardware",
-        "nixos-private": "nixos-private",
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-master": "nixpkgs-master",
         "ponytail": "ponytail",

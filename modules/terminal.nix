@@ -1,24 +1,8 @@
+{ pkgs, ... }:
 {
-  config,
-  lib,
-  pkgs,
-  ...
-}:
-{
-  home.sessionVariables = {
-    TERMINAL = "ghostty";
-    NIXOS_FLAKE = "${config.home.homeDirectory}/.config/nixos";
-  };
+  home.sessionVariables.TERMINAL = "ghostty";
 
   programs.zsh.initContent = ''
-    nfu() {
-      local flake="''${1:-$NIXOS_FLAKE}"
-      nix flake update --flake "$flake" || return
-      ${lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
-        brew update && brew upgrade
-      ''}
-    }
-
     eval "$(wt config shell init zsh)"
   '';
 

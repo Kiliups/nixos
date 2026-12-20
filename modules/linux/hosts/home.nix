@@ -18,6 +18,7 @@
 
   stylix = {
     targets = {
+      river.enable = false;
       rofi.enable = false;
       zen-browser.profileNames = [ "Default Profile" ];
       tmux.enable = false;

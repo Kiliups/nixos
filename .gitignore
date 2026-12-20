@@ -8,5 +8,4 @@
 secrets.*
 .sops.yaml
 .claude/settings.local.json
-private/
 .DS_Store

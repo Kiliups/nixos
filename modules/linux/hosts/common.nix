@@ -1,4 +1,5 @@
 {
+  config,
   host,
   pkgs,
   ...
@@ -89,6 +90,7 @@
 
   stylix = {
     enable = true;
+    enableReleaseChecks = !(config.stylix.release == "26.11" && config.system.nixos.release == "27.05");
     base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-macchiato.yaml";
     image = ../../../config/wallpaper.png;
     polarity = "dark";

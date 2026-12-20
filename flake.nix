@@ -33,10 +33,6 @@
       flake = false;
     };
     llm-agents.url = "github:numtide/llm-agents.nix";
-    nixos-private = {
-      url = "path:./private.example";
-      flake = true;
-    };
   };
 
   outputs =
@@ -48,19 +44,18 @@
       stylix,
       zen-browser,
       ardia,
-      nixos-private,
       ...
     }:
     let
       inherit (nixpkgs) lib;
-      darwinHosts = nixos-private.darwinHosts or { };
-      nixosHosts = nixos-private.nixosHosts or { };
-      isoHost = {
-        username = "kiliups";
-        name = "Kilian Mayer";
-        email = "mayer-kilian@gmx.de";
-        system = "x86_64-linux";
-      };
+      hosts = if builtins.pathExists ../hosts/default.nix then import ../hosts else { };
+      isoHost =
+        hosts.isoHost or {
+          username = "live";
+          name = "Live User";
+          email = "live@example.invalid";
+          system = "x86_64-linux";
+        };
 
       developmentModule = {
         imports = [ ./modules/development ];
@@ -154,7 +149,7 @@
           ++ lib.optional (host.type == "laptop") nixos-hardware.nixosModules.framework-13-7040-amd;
         };
 
-      realNixosConfigurations = nixpkgs.lib.mapAttrs mkNixosHost nixosHosts;
+      nixosHosts = lib.mapAttrs mkNixosHost (hosts.nixosHosts or { });
     in
     {
       packages = lib.genAttrs [ "x86_64-linux" "aarch64-darwin" ] (
@@ -176,9 +171,9 @@
       nixosModules.developmentCache = developmentCache.nixos;
       darwinModules.developmentCache = developmentCache.darwin;
 
-      darwinConfigurations = nixpkgs.lib.mapAttrs mkDarwinHost darwinHosts;
+      darwinConfigurations = lib.mapAttrs mkDarwinHost (hosts.darwinHosts or { });
 
-      nixosConfigurations = realNixosConfigurations // {
+      nixosConfigurations = nixosHosts // {
         iso = nixpkgs.lib.nixosSystem {
           inherit (isoHost) system;
           specialArgs.host = isoHost;
