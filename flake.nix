@@ -20,6 +20,10 @@
         home-manager.follows = "home-manager";
       };
     };
+    ardia = {
+      url = "github:ardia-browser/ardia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     ponytail = {
       url = "github:DietrichGebert/ponytail";
       flake = false;
@@ -43,6 +47,7 @@
       nix-darwin,
       stylix,
       zen-browser,
+      ardia,
       nixos-private,
       ...
     }:
@@ -98,7 +103,7 @@
           useUserPackages = true;
           backupFileExtension = "backup";
           extraSpecialArgs = {
-            inherit host;
+            inherit host ardia;
             pkgs-master = mkPkgsMaster host.system;
           };
           users.${host.username}.imports = [ developmentModule ] ++ imports ++ (host.homeModules or [ ]);

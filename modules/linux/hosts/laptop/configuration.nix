@@ -1,10 +1,10 @@
-{ pkgs-master, ... }:
+{ pkgs, pkgs-master, ... }:
 {
   imports = [
     ../common.nix
   ];
 
-  environment.systemPackages = [ pkgs-master.llama-cpp-vulkan ];
+  environment.systemPackages = [ pkgs.llama-cpp-vulkan ];
 
   services = {
     ollama = {
