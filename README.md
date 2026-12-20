@@ -24,11 +24,11 @@ It features:
 - Flake-based NixOS and nix-darwin systems.
 - Home Manager user environments for Linux and macOS.
 - Stylix with Catppuccin Macchiato theming and a matching GRUB theme.
-- KDE Plasma 6 applications and sessions, plus Niri and DankMaterialShell for
-  a cohesive tiling desktop.
-- Zsh, tmux, Starship, Neovim, VS Code, Git, and AI coding agent tooling.
-- Language modules for Angular, Astro, Go, Java, PHP, Python, Rust, Svelte,
-  TypeScript, Typst, and Vue.
+- A Niri tiling desktop with DankMaterialShell, ReGreet, and KDE applications.
+- Zsh, tmux, Herdr, Starship, Neovim, VS Code, Zed, Git, and AI coding agent
+  tooling.
+- Language modules for Angular, Astro, C, Go, Java, Nix, PHP, Python, Rust,
+  Svelte, TypeScript, Typst, and Vue.
 
 ## Getting Started
 
@@ -172,8 +172,6 @@ System theming is handled by Stylix with
 
 ## Manual Notes
 
-- Some KDE shortcuts may need to overwrite existing Plasma defaults after the
-  first switch.
 - **eduroam**: Scripts live in `config/eduroam`. Download the `.p12` certificate
   from <https://www.easyroam.de/home>, extract it with the helper script, and fix
   read permissions if needed.
